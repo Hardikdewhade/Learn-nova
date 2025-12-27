@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learnova - Modern Learning Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="nav-brand">
+                <h2 class="brand-title">Learnova</h2>
+            </div>
+            
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link active" data-page="home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#courses" class="nav-link" data-page="courses">Courses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#about" class="nav-link" data-page="about">About</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-auth">
+                <div class="auth-buttons" id="auth-buttons">
+                    <button class="btn btn--outline btn--sm" id="login-btn">Login</button>
+                    <button class="btn btn--primary btn--sm" id="register-btn">Sign Up</button>
+                </div>
+                <div class="user-menu hidden" id="user-menu">
+                    <div class="user-profile">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face" alt="User Avatar" class="user-avatar" id="user-avatar">
+                        <span class="user-name" id="user-name">John Doe</span>
+                        <button class="btn btn--outline btn--sm" id="logout-btn">Logout</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main" id="main-content">
+        <!-- Home Page -->
+        <section class="page active" id="home-page">
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Master New Skills with <span class="text-gradient">Learnova</span></h1>
+                        <p class="hero-description">Join thousands of learners worldwide and unlock your potential with our comprehensive online courses. Learn at your own pace with industry experts.</p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">50,000+</span>
+                                <span class="stat-label">Students</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">500+</span>
+                                <span class="stat-label">Courses</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">200+</span>
+                                <span class="stat-label">Instructors</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">85%</span>
+                                <span class="stat-label">Completion Rate</span>
+                            </div>
+                        </div>
+                        <div class="hero-actions">
+                            <button class="btn btn--primary btn--lg" id="explore-courses-btn">Explore Courses</button>
+                            <button class="btn btn--outline btn--lg" id="learn-more-btn">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="featured-courses">
+                <div class="container">
+                    <h2>Featured Courses</h2>
+                    <div class="courses-preview" id="featured-courses-grid">
+                        <!-- Featured courses will be loaded here -->
+                    </div>
+                    <div class="text-center">
+                        <button class="btn btn--primary" id="view-all-courses-btn">View All Courses</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Page -->
+        <section class="page" id="courses-page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>All Courses</h1>
+                    <p>Discover our comprehensive collection of courses designed to help you achieve your learning goals.</p>
+                </div>
+
+                <div class="courses-filters">
+                    <div class="search-container">
+                        <input type="text" class="form-control search-input" id="course-search" placeholder="Search courses...">
+                    </div>
+                    <div class="filter-container">
+                        <select class="form-control" id="category-filter">
+                            <option value="">All Categories</option>
+                        </select>
+                        <select class="form-control" id="level-filter">
+                            <option value="">All Levels</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="courses-grid" id="courses-grid">
+                    <!-- Courses will be loaded here -->
+                </div>
+
+                <div class="loading-skeleton hidden" id="courses-loading">
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section class="page" id="about-page">
+            <div class="container">
+                <div class="page-header">
+                    <h1>About Learnova</h1>
+                    <p>Democratizing education through accessible, high-quality online learning experiences.</p>
+                </div>
+
+                <div class="about-content">
+                    <div class="mission-section">
+                        <h2>Our Mission</h2>
+                        <p>Learnova is dedicated to democratizing education by providing high-quality, accessible online learning experiences. We believe that everyone deserves the opportunity to learn new skills and advance their careers, regardless of their background or location.</p>
+                    </div>
+
+                    <div class="vision-section">
+                        <h2>Our Vision</h2>
+                        <p>To become the world's most trusted platform for practical, industry-relevant education that empowers learners to achieve their professional goals.</p>
+                    </div>
+
+                    <div class="values-section">
+                        <h2>Our Values</h2>
+                        <div class="values-grid">
+                            <div class="value-card">
+                                <h3>Accessibility</h3>
+                                <p>Education should be available to everyone</p>
+                            </div>
+                            <div class="value-card">
+                                <h3>Quality</h3>
+                                <p>We maintain the highest standards in course content and delivery</p>
+                            </div>
+                            <div class="value-card">
+                                <h3>Innovation</h3>
+                                <p>We continuously evolve our platform and learning methods</p>
+                            </div>
+                            <div class="value-card">
+                                <h3>Community</h3>
+                                <p>Learning is better when we support each other</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-section">
+                        <h2>Join Our Learning Community</h2>
+                        <p>Ready to start your learning journey? Join thousands of students who are already transforming their careers with Learnova.</p>
+                        <button class="btn btn--primary btn--lg" id="get-started-btn">Get Started Today</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Authentication Modal -->
+    <div class="modal hidden" id="auth-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Login</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Login Form -->
+                <form class="auth-form" id="login-form">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="login-email" required>
+                        <div class="form-error" id="login-email-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="login-password" required>
+                        <div class="form-error" id="login-password-error"></div>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width" id="login-submit">
+                        <span class="btn-text">Login</span>
+                        <div class="btn-loader hidden"></div>
+                    </button>
+                    <div class="form-error" id="login-error"></div>
+                    <div class="form-footer">
+                        <p>Don't have an account? <a href="#" id="show-register">Sign up here</a></p>
+                    </div>
+                </form>
+
+                <!-- Register Form -->
+                <form class="auth-form hidden" id="register-form">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="register-name" required>
+                        <div class="form-error" id="register-name-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="register-email" required>
+                        <div class="form-error" id="register-email-error"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="register-password" required>
+                        <div class="form-error" id="register-password-error"></div>
+                        <div class="password-strength" id="password-strength"></div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" id="register-confirm-password" required>
+                        <div class="form-error" id="register-confirm-password-error"></div>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width" id="register-submit">
+                        <span class="btn-text">Create Account</span>
+                        <div class="btn-loader hidden"></div>
+                    </button>
+                    <div class="form-error" id="register-error"></div>
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="#" id="show-login">Login here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Detail Modal -->
+    <div class="modal hidden" id="course-modal">
+        <div class="modal-overlay" id="course-modal-overlay"></div>
+        <div class="modal-content course-modal-content">
+            <div class="modal-header">
+                <h3 id="course-modal-title">Course Details</h3>
+                <button class="modal-close" id="course-modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="course-detail" id="course-detail">
+                    <!-- Course details will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Learnova</h3>
+                    <p>Empowering learners worldwide with high-quality education.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#" target="_blank">Help Center</a></li>
+                        <li><a href="#" target="_blank">Contact Us</a></li>
+                        <li><a href="#" target="_blank">Community</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#" target="_blank">Privacy Policy</a></li>
+                        <li><a href="#" target="_blank">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Learnova. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
